@@ -1,0 +1,98 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Moonlit Chapter</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <!-- Full Page Automatic Background Slideshow -->
+    <div class="site-background" aria-hidden="true">
+        <div class="background-slide slide-one"></div>
+        <div class="background-slide slide-two"></div>
+        <div class="background-overlay"></div>
+    </div>
+
+    <!-- Elegant Header -->
+    <header class="main-header">
+        <a href="/" class="brand">
+            <span class="brand-icon">☾</span>
+            <span>Moonlit Chapter</span>
+        </a>
+
+        <nav class="main-nav">
+            <a href="/">Home</a>
+            <a href="/Books">All Books</a>
+            <a href="/Books/English">English Novels</a>
+            <a href="/Books/Urdu">Urdu Novels</a>
+            <a href="/Authors">Authors</a>
+            <a href="/Home/About">About Us</a>
+            <a href="/Home/Contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="/Account/Login">Login</a>
+            <a href="/Account/Register">Register</a>
+            <a href="/Cart">🛒 Cart</a>
+        </div>
+    </header>
+
+    <!-- Har Page ka Main Content Yahan Aayega -->
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <!-- Slim Horizontal Footer -->
+    <footer class="main-footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <a href="/" class="brand">
+                    <span class="brand-icon">☾</span>
+                    <span>Moonlit Chapter</span>
+                </a>
+                <p><em>Every book opens a new world.</em></p>
+            </div>
+
+            <div class="footer-column">
+                <h3>Explore</h3>
+                <a href="/">Home</a>
+                <a href="/Books">All Books</a>
+                <a href="/Books/English">English Novels</a>
+                <a href="/Books/Urdu">Urdu Novels</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Information</h3>
+                <a href="/Authors">Authors</a>
+                <a href="/Home/About">About Us</a>
+                <a href="/Home/Contact">Contact</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Your Account</h3>
+                <a href="/Account/Login">Login</a>
+                <a href="/Account/Register">Register</a>
+                <a href="/Cart">Shopping Cart</a>
+            </div>
+        </div>
+
+        <div class="footer-clock">
+            <p class="clock-label">CURRENT PAKISTAN TIME</p>
+            <h3 id="liveClock">Loading time...</h3>
+            <p id="liveDate"></p>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Moonlit Chapter. All Rights Reserved.</p>
+            <p><em>Turn the page. Discover a new world.</em></p>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

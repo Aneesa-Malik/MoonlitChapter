@@ -1,0 +1,121 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="hero-section">
+    <p class="eyebrow">WELCOME TO MOONLIT CHAPTER</p>
+    <h1>Find Your Next <em>Chapter.</em></h1>
+
+    <p class="hero-description">
+        Discover beautiful stories, unforgettable characters
+        and magical worlds through books.
+    </p>
+
+    <form class="search-form" action="/Books" method="get">
+        <input type="text" name="search"
+               placeholder="Search books, novels or authors..." />
+        <button type="submit">Search</button>
+    </form>
+
+    <a href="/Books" class="gold-button">
+        Explore Our Books →
+    </a>
+</section>
+
+<section class="collections-section">
+    <p class="eyebrow">EXPLORE OUR WORLD</p>
+    <h2>Our Collections</h2>
+    <p class="section-description">
+        Discover stories in every language.
+    </p>
+
+    <div class="collection-grid">
+        <a href="/Books/English" class="collection-card with-image" style="background-image: url('/images/library11.jpeg');">
+            <div>
+                <h3>English Novels</h3>
+                <p>Explore English Stories</p>
+            </div>
+            <span class="round-arrow">→</span>
+        </a>
+
+        <a href="/Books/Urdu" class="collection-card with-image" style="background-image: url('/images/library10.jpeg');">
+            <div>
+                <h3>Urdu Novels</h3>
+                <p>Explore Urdu Stories</p>
+            </div>
+            <span class="round-arrow">→</span>
+        </a>
+    </div>
+</section>
+
+<section class="featured-section">
+    <div class="featured-heading">
+        <div>
+            <p class="eyebrow">HANDPICKED FOR YOU</p>
+            <h2>Featured Books</h2>
+            <p>Find your next favourite read.</p>
+        </div>
+        <a href="/Books" class="text-link">View All Books →</a>
+    </div>
+
+    <div class="featured-grid">
+        <div class="book-card">
+            <div class="book-art book-one">
+                <span>THE</span>
+                <strong>Midnight<br />Library</strong>
+                <small>A WORLD OF STORIES</small>
+            </div>
+            <h3>Discover New Stories</h3>
+            <p>Explore our book collection.</p>
+            <a href="/Books">View Books →</a>
+        </div>
+
+        <div class="book-card">
+            <div class="book-art book-two">
+                <span>CLASSIC</span>
+                <strong>Timeless<br />Stories</strong>
+                <small>BEAUTIFUL WORDS</small>
+            </div>
+            <h3>Classic Literature</h3>
+            <p>Discover timeless novels.</p>
+            <a href="/Books">View Books →</a>
+        </div>
+
+        <div class="book-card">
+            <div class="book-art book-three">
+                <span>NEW</span>
+                <strong>New<br />Chapters</strong>
+                <small>YOUR NEXT READ</small>
+            </div>
+            <h3>New Arrivals</h3>
+            <p>Find your next favourite.</p>
+            <a href="/Books">View Books →</a>
+        </div>
+
+        <div class="book-card">
+            <div class="book-art book-four">
+                <span>URDU</span>
+                <strong>Beautiful<br />Stories</strong>
+                <small>URDU COLLECTION</small>
+            </div>
+            <h3>Urdu Collection</h3>
+            <p>Explore Urdu novels.</p>
+            <a href="/Books/Urdu">View Books →</a>
+        </div>
+    </div>
+</section>
+
+<section class="authors-section">
+    <div>
+        <p class="eyebrow">MEET THE STORYTELLERS</p>
+        <h2>Discover Our Authors</h2>
+        <p>
+            Explore the writers behind your favourite stories
+            and discover the inspiration behind their words.
+        </p>
+        <a href="/Authors" class="gold-button">
+            Explore Authors →
+        </a>
+    </div>
+    <div class="authors-decoration">✒</div>
+</section>
