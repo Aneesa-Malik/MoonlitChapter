@@ -22,15 +22,16 @@
             <span>Moonlit Chapter</span>
         </a>
 
-        <nav class="main-nav">
+        <nav class="nav-links">
             <a href="/">Home</a>
             <a href="/Books">All Books</a>
             <a href="/Books/English">English Novels</a>
             <a href="/Books/Urdu">Urdu Novels</a>
-            <a href="/Authors">Authors</a>
-            <a href="/Home/About">About Us</a>
+            <a href="/Books/Authors">Writers</a>
+            <a href="/Home/About">About</a>
             <a href="/Home/Contact">Contact</a>
         </nav>
+
         <div class="header-actions">
             @if (User.Identity != null && User.Identity.IsAuthenticated)
             {

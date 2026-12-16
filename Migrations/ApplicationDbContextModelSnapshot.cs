@@ -270,6 +270,98 @@ namespace MoonlitChapter.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("MoonlitChapter.Models.Author", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Bio")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<string>("Language")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Authors");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Bio = "Iconic English novelist known for timeless classics of wit, romance, and society.",
+                            Language = "English",
+                            Name = "Jane Austen"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Bio = "Celebrated Victorian author of unforgettable characters and social classics.",
+                            Language = "English",
+                            Name = "Charles Dickens"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Bio = "Renowned English novelist and essayist famous for Animal Farm and 1984.",
+                            Language = "English",
+                            Name = "George Orwell"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Bio = "The Queen of Mystery, bestselling author of Hercule Poirot and Miss Marple.",
+                            Language = "English",
+                            Name = "Agatha Christie"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Bio = "Acclaimed Urdu novelist renowned for spiritual and emotionally moving stories.",
+                            Language = "Urdu",
+                            Name = "Umera Ahmed"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Bio = "Bestselling Urdu fiction writer celebrated for gripping plots and mystery.",
+                            Language = "Urdu",
+                            Name = "Nemrah Ahmed"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Bio = "Beloved Urdu storyteller known for soulful, poetic, and heartwarming novels.",
+                            Language = "Urdu",
+                            Name = "Sumaira Hameed"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Bio = "Popular contemporary Urdu novelist famous for inspiring and emotional narratives.",
+                            Language = "Urdu",
+                            Name = "Noor Rajpoot"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Bio = "Modern Urdu fiction writer celebrated for intense romance and memorable characters.",
+                            Language = "Urdu",
+                            Name = "Mehr-un-Nisa Shahmeer"
+                        });
+                });
+
             modelBuilder.Entity("MoonlitChapter.Models.Book", b =>
                 {
                     b.Property<int>("Id")
@@ -282,6 +374,9 @@ namespace MoonlitChapter.Migrations
                         .IsRequired()
                         .HasMaxLength(120)
                         .HasColumnType("nvarchar(120)");
+
+                    b.Property<int?>("AuthorId")
+                        .HasColumnType("int");
 
                     b.Property<int>("CategoryId")
                         .HasColumnType("int");
@@ -310,6 +405,8 @@ namespace MoonlitChapter.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("AuthorId");
+
                     b.HasIndex("CategoryId");
 
                     b.ToTable("Books");
@@ -318,22 +415,11 @@ namespace MoonlitChapter.Migrations
                         new
                         {
                             Id = 1,
-                            Author = "Matt Haig",
-                            CategoryId = 1,
-                            Description = "Between life and death there is a library where every book offers a chance to try another life.",
-                            ImageUrl = "/images/library1.jpeg",
-                            IsFeatured = true,
-                            Price = 1850m,
-                            StockQuantity = 25,
-                            Title = "The Midnight Library"
-                        },
-                        new
-                        {
-                            Id = 2,
                             Author = "Jane Austen",
+                            AuthorId = 1,
                             CategoryId = 1,
-                            Description = "A classic romantic novel exploring manners, marriage, and society.",
-                            ImageUrl = "/images/library2.jpeg",
+                            Description = "Elizabeth Bennet and Mr. Darcy navigate pride, prejudice, and timeless romance in Regency society.",
+                            ImageUrl = "/images/Pride and Prejudice.jpeg",
                             IsFeatured = true,
                             Price = 1450m,
                             StockQuantity = 30,
@@ -341,27 +427,1043 @@ namespace MoonlitChapter.Migrations
                         },
                         new
                         {
+                            Id = 2,
+                            Author = "Jane Austen",
+                            AuthorId = 1,
+                            CategoryId = 1,
+                            Description = "The Dashwood sisters balance reason and emotion while facing love, heartbreak, and social expectations.",
+                            ImageUrl = "/images/Sense and Sensibility.jpeg",
+                            IsFeatured = false,
+                            Price = 1400m,
+                            StockQuantity = 25,
+                            Title = "Sense and Sensibility"
+                        },
+                        new
+                        {
                             Id = 3,
-                            Author = "Umera Ahmed",
-                            CategoryId = 2,
-                            Description = "An inspiring spiritual journey exploring faith, purpose, and transformation.",
-                            ImageUrl = "/images/library3.jpeg",
-                            IsFeatured = true,
-                            Price = 1600m,
-                            StockQuantity = 20,
-                            Title = "Peer-e-Kamil"
+                            Author = "Jane Austen",
+                            AuthorId = 1,
+                            CategoryId = 1,
+                            Description = "A witty comedy of manners following young Emma Woodhouse and her well-meaning matchmaking schemes.",
+                            ImageUrl = "/images/Emma.jpeg",
+                            IsFeatured = false,
+                            Price = 1500m,
+                            StockQuantity = 22,
+                            Title = "Emma"
                         },
                         new
                         {
                             Id = 4,
-                            Author = "Nemrah Ahmed",
+                            Author = "Jane Austen",
+                            AuthorId = 1,
+                            CategoryId = 1,
+                            Description = "Anne Elliot gets a second chance at true love eight years after being persuaded to give up Captain Wentworth.",
+                            ImageUrl = "/images/Persuasion.jpeg",
+                            IsFeatured = false,
+                            Price = 1350m,
+                            StockQuantity = 20,
+                            Title = "Persuasion"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Author = "Jane Austen",
+                            AuthorId = 1,
+                            CategoryId = 1,
+                            Description = "Quiet and principled Fanny Price grows up among her wealthy relatives and stays true to her conscience.",
+                            ImageUrl = "/images/MansField.jpeg",
+                            IsFeatured = false,
+                            Price = 1480m,
+                            StockQuantity = 18,
+                            Title = "Mansfield Park"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Author = "Jane Austen",
+                            AuthorId = 1,
+                            CategoryId = 1,
+                            Description = "Catherine Morland's imagination runs wild with Gothic mystery during her stay at Northanger Abbey.",
+                            ImageUrl = "/images/Northanger.jpeg",
+                            IsFeatured = false,
+                            Price = 1300m,
+                            StockQuantity = 24,
+                            Title = "Northanger Abbey"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Author = "Jane Austen",
+                            AuthorId = 1,
+                            CategoryId = 1,
+                            Description = "A sharp epistolary novella centered on the charming, clever, and manipulative Lady Susan Vernon.",
+                            ImageUrl = "/images/Lady Susan.jpeg",
+                            IsFeatured = false,
+                            Price = 1250m,
+                            StockQuantity = 19,
+                            Title = "Lady Susan"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Author = "Jane Austen",
+                            AuthorId = 1,
+                            CategoryId = 1,
+                            Description = "Jane Austen's lively unfinished seaside novel filled with eccentric guests and budding romance.",
+                            ImageUrl = "/images/Sandition.jpeg",
+                            IsFeatured = false,
+                            Price = 1280m,
+                            StockQuantity = 16,
+                            Title = "Sanditon"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Author = "Jane Austen",
+                            AuthorId = 1,
+                            CategoryId = 1,
+                            Description = "Emma Watson returns to her modest family home and navigates marriage prospects and provincial society.",
+                            ImageUrl = "/images/The Watsons.jpeg",
+                            IsFeatured = false,
+                            Price = 1200m,
+                            StockQuantity = 15,
+                            Title = "The Watsons"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Author = "Jane Austen",
+                            AuthorId = 1,
+                            CategoryId = 1,
+                            Description = "A sparkling, humorous collection of early letters satirizing dramatic romance and sensibility.",
+                            ImageUrl = "/images/Love and Friendship.jpeg",
+                            IsFeatured = false,
+                            Price = 1180m,
+                            StockQuantity = 21,
+                            Title = "Love and Friendship"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Author = "Charles Dickens",
+                            AuthorId = 2,
+                            CategoryId = 1,
+                            Description = "The unforgettable journey of young orphan Oliver Twist surviving the dark streets of Victorian London.",
+                            ImageUrl = "/images/Liver Time.jpeg",
+                            IsFeatured = true,
+                            Price = 1550m,
+                            StockQuantity = 28,
+                            Title = "Oliver Twist"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Author = "Charles Dickens",
+                            AuthorId = 2,
+                            CategoryId = 1,
+                            Description = "Pip rises from humble beginnings to wealth while discovering the true meaning of loyalty and love.",
+                            ImageUrl = "/images/Great Expectations.jpeg",
+                            IsFeatured = false,
+                            Price = 1650m,
+                            StockQuantity = 25,
+                            Title = "Great Expectations"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Author = "Charles Dickens",
+                            AuthorId = 2,
+                            CategoryId = 1,
+                            Description = "A deeply personal coming-of-age masterpiece tracing David's hardships, friendships, and literary triumph.",
+                            ImageUrl = "/images/David Copperfield.jpeg",
+                            IsFeatured = false,
+                            Price = 1750m,
+                            StockQuantity = 22,
+                            Title = "David Copperfield"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Author = "Charles Dickens",
+                            AuthorId = 2,
+                            CategoryId = 1,
+                            Description = "A sweeping story of love, resurrection, and sacrifice set in London and Paris during the French Revolution.",
+                            ImageUrl = "/images/A Tale of Two Citites.jpeg",
+                            IsFeatured = false,
+                            Price = 1600m,
+                            StockQuantity = 26,
+                            Title = "A Tale of Two Cities"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Author = "Charles Dickens",
+                            AuthorId = 2,
+                            CategoryId = 1,
+                            Description = "A gripping legal mystery and social portrait centered around the endless Jarndyce and Jarndyce lawsuit.",
+                            ImageUrl = "/images/Bleak House.jpeg",
+                            IsFeatured = false,
+                            Price = 1700m,
+                            StockQuantity = 18,
+                            Title = "Bleak House"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Author = "Charles Dickens",
+                            AuthorId = 2,
+                            CategoryId = 1,
+                            Description = "A powerful critique of industrial society where cold facts clash with imagination and human compassion.",
+                            ImageUrl = "/images/Hard Time.jpeg",
+                            IsFeatured = false,
+                            Price = 1400m,
+                            StockQuantity = 24,
+                            Title = "Hard Times"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            Author = "Charles Dickens",
+                            AuthorId = 2,
+                            CategoryId = 1,
+                            Description = "Young Nicholas fights to protect his family from cruelty and greed across nineteenth-century England.",
+                            ImageUrl = "/images/Nicholas.jpeg",
+                            IsFeatured = false,
+                            Price = 1680m,
+                            StockQuantity = 19,
+                            Title = "Nicholas Nickleby"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            Author = "Charles Dickens",
+                            AuthorId = 2,
+                            CategoryId = 1,
+                            Description = "Amy Dorrit cares for her imprisoned father in Marshalsea while unexpected fortune changes their fate.",
+                            ImageUrl = "/images/Little Dorrit.jpeg",
+                            IsFeatured = false,
+                            Price = 1620m,
+                            StockQuantity = 17,
+                            Title = "Little Dorrit"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            Author = "Charles Dickens",
+                            AuthorId = 2,
+                            CategoryId = 1,
+                            Description = "A richly woven tale of hidden identities, wealth, and redemption along the River Thames.",
+                            ImageUrl = "/images/Our Mutual Friend.jpeg",
+                            IsFeatured = false,
+                            Price = 1720m,
+                            StockQuantity = 16,
+                            Title = "Our Mutual Friend"
+                        },
+                        new
+                        {
+                            Id = 20,
+                            Author = "Charles Dickens",
+                            AuthorId = 2,
+                            CategoryId = 1,
+                            Description = "The hilarious and heartwarming adventures of Samuel Pickwick and his eccentric traveling companions.",
+                            ImageUrl = "/images/The Pickwick Papers.jpeg",
+                            IsFeatured = false,
+                            Price = 1580m,
+                            StockQuantity = 20,
+                            Title = "The Pickwick Papers"
+                        },
+                        new
+                        {
+                            Id = 21,
+                            Author = "George Orwell",
+                            AuthorId = 3,
+                            CategoryId = 1,
+                            Description = "A timeless allegorical fable where farm animals rebel in search of equality, only to face a new tyranny.",
+                            ImageUrl = "/images/Animal Farm.jpeg",
+                            IsFeatured = true,
+                            Price = 1250m,
+                            StockQuantity = 35,
+                            Title = "Animal Farm"
+                        },
+                        new
+                        {
+                            Id = 22,
+                            Author = "George Orwell",
+                            AuthorId = 3,
+                            CategoryId = 1,
+                            Description = "Winston Smith struggles for truth, memory, and personal freedom under the watchful eye of Big Brother.",
+                            ImageUrl = "/images/1984.jpeg",
+                            IsFeatured = false,
+                            Price = 1500m,
+                            StockQuantity = 30,
+                            Title = "Nineteen Eighty-Four"
+                        },
+                        new
+                        {
+                            Id = 23,
+                            Author = "George Orwell",
+                            AuthorId = 3,
+                            CategoryId = 1,
+                            Description = "A gripping novel set in colonial Burma exploring moral conflict, isolation, and imperial power.",
+                            ImageUrl = "/images/Burmese Days.jpeg",
+                            IsFeatured = false,
+                            Price = 1420m,
+                            StockQuantity = 20,
+                            Title = "Burmese Days"
+                        },
+                        new
+                        {
+                            Id = 24,
+                            Author = "George Orwell",
+                            AuthorId = 3,
+                            CategoryId = 1,
+                            Description = "Dorothy Hare loses her memory and experiences poverty, resilience, and self-discovery across England.",
+                            ImageUrl = "/images/A Clergymans Daughter.jpeg",
+                            IsFeatured = false,
+                            Price = 1380m,
+                            StockQuantity = 18,
+                            Title = "A Clergyman's Daughter"
+                        },
+                        new
+                        {
+                            Id = 25,
+                            Author = "George Orwell",
+                            AuthorId = 3,
+                            CategoryId = 1,
+                            Description = "A young poet rejects the worship of money in 1930s London, testing his ideals against everyday reality.",
+                            ImageUrl = "/images/Keep The Aspidistra Flying.jpeg",
+                            IsFeatured = false,
+                            Price = 1400m,
+                            StockQuantity = 22,
+                            Title = "Keep the Aspidistra Flying"
+                        },
+                        new
+                        {
+                            Id = 26,
+                            Author = "George Orwell",
+                            AuthorId = 3,
+                            CategoryId = 1,
+                            Description = "George Bowling returns to his childhood village seeking peace before the shadow of World War II.",
+                            ImageUrl = "/images/Coming Up for Air.jpeg",
+                            IsFeatured = false,
+                            Price = 1390m,
+                            StockQuantity = 19,
+                            Title = "Coming Up for Air"
+                        },
+                        new
+                        {
+                            Id = 27,
+                            Author = "George Orwell",
+                            AuthorId = 3,
+                            CategoryId = 1,
+                            Description = "An eye-opening memoir of survival, hardship, and human dignity among the working poor in two great cities.",
+                            ImageUrl = "/images/Down and Out  in Paris and London .jpeg",
+                            IsFeatured = false,
+                            Price = 1450m,
+                            StockQuantity = 24,
+                            Title = "Down and Out in Paris and London"
+                        },
+                        new
+                        {
+                            Id = 28,
+                            Author = "George Orwell",
+                            AuthorId = 3,
+                            CategoryId = 1,
+                            Description = "Orwell's firsthand account of courage, camaraderie, and political intrigue during the Spanish Civil War.",
+                            ImageUrl = "/images/Homage to Catatlonia.jpeg",
+                            IsFeatured = false,
+                            Price = 1480m,
+                            StockQuantity = 17,
+                            Title = "Homage to Catalonia"
+                        },
+                        new
+                        {
+                            Id = 29,
+                            Author = "George Orwell",
+                            AuthorId = 3,
+                            CategoryId = 1,
+                            Description = "A powerful investigation into working-class life, industrial hardship, and social justice in northern England.",
+                            ImageUrl = "/images/The Road To Wigan Pier.jpeg",
+                            IsFeatured = false,
+                            Price = 1440m,
+                            StockQuantity = 21,
+                            Title = "The Road to Wigan Pier"
+                        },
+                        new
+                        {
+                            Id = 30,
+                            Author = "George Orwell",
+                            AuthorId = 3,
+                            CategoryId = 1,
+                            Description = "Orwell's celebrated essays reflecting on honesty, political purpose, and the craft of clear writing.",
+                            ImageUrl = "/images/Why I Write.jpeg",
+                            IsFeatured = false,
+                            Price = 1150m,
+                            StockQuantity = 26,
+                            Title = "Why I Write"
+                        },
+                        new
+                        {
+                            Id = 31,
+                            Author = "Agatha Christie",
+                            AuthorId = 4,
+                            CategoryId = 1,
+                            Description = "Detective Hercule Poirot investigates a baffling murder aboard a luxurious snowbound train.",
+                            ImageUrl = "/images/Murder On The ORIENT ExPress.jpeg",
+                            IsFeatured = true,
+                            Price = 1550m,
+                            StockQuantity = 30,
+                            Title = "Murder on the Orient Express"
+                        },
+                        new
+                        {
+                            Id = 32,
+                            Author = "Agatha Christie",
+                            AuthorId = 4,
+                            CategoryId = 1,
+                            Description = "Ten strangers invited to a secluded island face a chilling mystery as they disappear one by one.",
+                            ImageUrl = "/images/And Then There Were None.jpeg",
+                            IsFeatured = false,
+                            Price = 1600m,
+                            StockQuantity = 28,
+                            Title = "And Then There Were None"
+                        },
+                        new
+                        {
+                            Id = 33,
+                            Author = "Agatha Christie",
+                            AuthorId = 4,
+                            CategoryId = 1,
+                            Description = "Hercule Poirot comes out of retirement in a quiet English village to solve a murder with a legendary twist.",
+                            ImageUrl = "/images/The Murder of Roger Ackroyd.jpeg",
+                            IsFeatured = false,
+                            Price = 1500m,
+                            StockQuantity = 25,
+                            Title = "The Murder of Roger Ackroyd"
+                        },
+                        new
+                        {
+                            Id = 34,
+                            Author = "Agatha Christie",
+                            AuthorId = 4,
+                            CategoryId = 1,
+                            Description = "A glamorous cruise down the Nile turns deadly, leaving Hercule Poirot to uncover hidden motives.",
+                            ImageUrl = "/images/Death OnThe Nile.jpeg",
+                            IsFeatured = false,
+                            Price = 1580m,
+                            StockQuantity = 24,
+                            Title = "Death on the Nile"
+                        },
+                        new
+                        {
+                            Id = 35,
+                            Author = "Agatha Christie",
+                            AuthorId = 4,
+                            CategoryId = 1,
+                            Description = "A cunning serial killer taunts Hercule Poirot with alphabetical clues across England.",
+                            ImageUrl = "/images/ABC Murder.jpeg",
+                            IsFeatured = false,
+                            Price = 1480m,
+                            StockQuantity = 22,
+                            Title = "The ABC Murders"
+                        },
+                        new
+                        {
+                            Id = 36,
+                            Author = "Agatha Christie",
+                            AuthorId = 4,
+                            CategoryId = 1,
+                            Description = "Hercule Poirot's very first case solves a shocking poisoning at an English country manor.",
+                            ImageUrl = "/images/The Mysterious Affair At Styles .jpeg",
+                            IsFeatured = false,
+                            Price = 1450m,
+                            StockQuantity = 20,
+                            Title = "The Mysterious Affair at Styles"
+                        },
+                        new
+                        {
+                            Id = 37,
+                            Author = "Agatha Christie",
+                            AuthorId = 4,
+                            CategoryId = 1,
+                            Description = "Miss Marple uses her sharp intuition to solve the mystery of an unknown young woman found in a quiet study.",
+                            ImageUrl = "/images/The Body In the Library.jpeg",
+                            IsFeatured = false,
+                            Price = 1490m,
+                            StockQuantity = 21,
+                            Title = "The Body in the Library"
+                        },
+                        new
+                        {
+                            Id = 38,
+                            Author = "Agatha Christie",
+                            AuthorId = 4,
+                            CategoryId = 1,
+                            Description = "Hercule Poirot's peaceful seaside holiday is interrupted when a glamorous actress is murdered on the beach.",
+                            ImageUrl = "/images/Evil Under The Sun.jpeg",
+                            IsFeatured = false,
+                            Price = 1520m,
+                            StockQuantity = 19,
+                            Title = "Evil Under the Sun"
+                        },
+                        new
+                        {
+                            Id = 39,
+                            Author = "Agatha Christie",
+                            AuthorId = 4,
+                            CategoryId = 1,
+                            Description = "Sixteen years after a famous painter's death, Hercule Poirot reconstructs the past through five witnesses.",
+                            ImageUrl = "/images/Five Little Pigs.jpeg",
+                            IsFeatured = false,
+                            Price = 1540m,
+                            StockQuantity = 23,
+                            Title = "Five Little Pigs"
+                        },
+                        new
+                        {
+                            Id = 40,
+                            Author = "Agatha Christie",
+                            AuthorId = 4,
+                            CategoryId = 1,
+                            Description = "Hercule Poirot races against time to protect a young heiress from a series of mysterious near-fatal accidents.",
+                            ImageUrl = "/images/Peril At End House.jpeg",
+                            IsFeatured = false,
+                            Price = 1470m,
+                            StockQuantity = 20,
+                            Title = "Peril at End House"
+                        },
+                        new
+                        {
+                            Id = 41,
+                            Author = "Umera Ahmed",
+                            AuthorId = 5,
                             CategoryId = 2,
-                            Description = "A gripping story of courage, self-discovery, and resilience.",
-                            ImageUrl = "/images/library4.jpeg",
+                            Description = "An inspiring spiritual journey exploring faith, purpose, and transformation.",
+                            ImageUrl = "/images/Peer-e-Kamil.jpeg",
+                            IsFeatured = true,
+                            Price = 1650m,
+                            StockQuantity = 30,
+                            Title = "Peer-e-Kamil"
+                        },
+                        new
+                        {
+                            Id = 42,
+                            Author = "Umera Ahmed",
+                            AuthorId = 5,
+                            CategoryId = 2,
+                            Description = "The acclaimed sequel continuing the journey of Salar Sikandar and Imama Hashim.",
+                            ImageUrl = "/images/Aab-e-Hayat.jpeg",
+                            IsFeatured = false,
+                            Price = 1900m,
+                            StockQuantity = 25,
+                            Title = "Aab-e-Hayat"
+                        },
+                        new
+                        {
+                            Id = 43,
+                            Author = "Umera Ahmed",
+                            AuthorId = 5,
+                            CategoryId = 2,
+                            Description = "A soulful tale of art, spirituality, and rediscovering one's true purpose.",
+                            ImageUrl = "/images/Alif.jpeg",
+                            IsFeatured = false,
+                            Price = 1750m,
+                            StockQuantity = 28,
+                            Title = "Alif"
+                        },
+                        new
+                        {
+                            Id = 44,
+                            Author = "Umera Ahmed",
+                            AuthorId = 5,
+                            CategoryId = 2,
+                            Description = "The beloved story of Kashaf and Zaroon navigating pride, family, and love.",
+                            ImageUrl = "/images/Zindagi Gulzar Hai.jpeg",
+                            IsFeatured = false,
+                            Price = 1600m,
+                            StockQuantity = 26,
+                            Title = "Zindagi Gulzar Hai"
+                        },
+                        new
+                        {
+                            Id = 45,
+                            Author = "Umera Ahmed",
+                            AuthorId = 5,
+                            CategoryId = 2,
+                            Description = "Falak's journey from worldly glamour to spiritual awakening and self-realization.",
+                            ImageUrl = "/images/Sher -e-Zaat.jpeg",
+                            IsFeatured = false,
+                            Price = 1450m,
+                            StockQuantity = 22,
+                            Title = "Shehr-e-Zaat"
+                        },
+                        new
+                        {
+                            Id = 46,
+                            Author = "Umera Ahmed",
+                            AuthorId = 5,
+                            CategoryId = 2,
+                            Description = "A moving story exploring dreams, desires, and the true meaning of blessings.",
+                            ImageUrl = "/images/Man-o-Salwa.jpeg",
+                            IsFeatured = false,
+                            Price = 1700m,
+                            StockQuantity = 20,
+                            Title = "Man-o-Salwa"
+                        },
+                        new
+                        {
+                            Id = 47,
+                            Author = "Umera Ahmed",
+                            AuthorId = 5,
+                            CategoryId = 2,
+                            Description = "A poignant narrative about relationships, sacrifice, and life's unforeseen turns.",
+                            ImageUrl = "/images/La Hasil.jpeg",
+                            IsFeatured = false,
+                            Price = 1550m,
+                            StockQuantity = 21,
+                            Title = "La Hasil"
+                        },
+                        new
+                        {
+                            Id = 48,
+                            Author = "Umera Ahmed",
+                            AuthorId = 5,
+                            CategoryId = 2,
+                            Description = "A deeply emotional story of patience, silence, and truth prevailing over injustice.",
+                            ImageUrl = "/images/Meri Zaat Zarra -e-Benishan.jpeg",
+                            IsFeatured = false,
+                            Price = 1500m,
+                            StockQuantity = 24,
+                            Title = "Meri Zaat Zarra-e-Benishan"
+                        },
+                        new
+                        {
+                            Id = 49,
+                            Author = "Umera Ahmed",
+                            AuthorId = 5,
+                            CategoryId = 2,
+                            Description = "A psychological and emotional tale of healing from past trauma and finding peace.",
+                            ImageUrl = "/images/Aks.jpeg",
+                            IsFeatured = false,
+                            Price = 1680m,
+                            StockQuantity = 19,
+                            Title = "Aks"
+                        },
+                        new
+                        {
+                            Id = 50,
+                            Author = "Umera Ahmed",
+                            AuthorId = 5,
+                            CategoryId = 2,
+                            Description = "A compelling collection reflecting human destiny, choices, and resilience.",
+                            ImageUrl = "/images/Dana Paani.jpeg",
+                            IsFeatured = false,
+                            Price = 1480m,
+                            StockQuantity = 18,
+                            Title = "Dana Pani"
+                        },
+                        new
+                        {
+                            Id = 51,
+                            Author = "Nemrah Ahmed",
+                            AuthorId = 6,
+                            CategoryId = 2,
+                            Description = "Haya Suleman's unforgettable journey of courage, faith, and resilience in Istanbul.",
+                            ImageUrl = "/images/Jannat k Pattay.jpeg",
+                            IsFeatured = true,
+                            Price = 1800m,
+                            StockQuantity = 30,
+                            Title = "Jannat Kay Pattay"
+                        },
+                        new
+                        {
+                            Id = 52,
+                            Author = "Nemrah Ahmed",
+                            AuthorId = 6,
+                            CategoryId = 2,
+                            Description = "A gripping masterpiece of mystery, justice, and family loyalty.",
+                            ImageUrl = "/images/Namal.jpeg",
+                            IsFeatured = false,
+                            Price = 2200m,
+                            StockQuantity = 25,
+                            Title = "Namal"
+                        },
+                        new
+                        {
+                            Id = 53,
+                            Author = "Nemrah Ahmed",
+                            AuthorId = 6,
+                            CategoryId = 2,
+                            Description = "Mehmal's life transforms as she discovers guidance and strength through the Quran.",
+                            ImageUrl = "/images/Mushaf.jpeg",
+                            IsFeatured = false,
+                            Price = 1650m,
+                            StockQuantity = 27,
+                            Title = "Mushaf"
+                        },
+                        new
+                        {
+                            Id = 54,
+                            Author = "Nemrah Ahmed",
+                            AuthorId = 6,
+                            CategoryId = 2,
+                            Description = "A thrilling time-travel mystery blending ambition, secrets, and destiny.",
+                            ImageUrl = "/images/Haalim.jpeg",
+                            IsFeatured = false,
+                            Price = 2100m,
+                            StockQuantity = 22,
+                            Title = "Haalim"
+                        },
+                        new
+                        {
+                            Id = 55,
+                            Author = "Nemrah Ahmed",
+                            AuthorId = 6,
+                            CategoryId = 2,
+                            Description = "A captivating story of patience, hope, and overcoming life's hardest trials.",
+                            ImageUrl = "/images/Maala.jpeg",
+                            IsFeatured = false,
+                            Price = 1950m,
+                            StockQuantity = 24,
+                            Title = "Maala"
+                        },
+                        new
+                        {
+                            Id = 56,
+                            Author = "Nemrah Ahmed",
+                            AuthorId = 6,
+                            CategoryId = 2,
+                            Description = "An adventurous and emotional tale set against the majestic mountains of Pakistan.",
+                            ImageUrl = "/images/Karakoram Ka Taj Mahal.jpeg",
+                            IsFeatured = false,
+                            Price = 1550m,
+                            StockQuantity = 20,
+                            Title = "Karakoram Ka Taj Mahal"
+                        },
+                        new
+                        {
+                            Id = 57,
+                            Author = "Nemrah Ahmed",
+                            AuthorId = 6,
+                            CategoryId = 2,
+                            Description = "A touching story about self-worth, integrity, and finding light in darkness.",
+                            ImageUrl = "/images/Paras.jpeg",
+                            IsFeatured = false,
+                            Price = 1450m,
+                            StockQuantity = 19,
+                            Title = "Paras"
+                        },
+                        new
+                        {
+                            Id = 58,
+                            Author = "Nemrah Ahmed",
+                            AuthorId = 6,
+                            CategoryId = 2,
+                            Description = "A thought-provoking psychological thriller exploring pride and redemption.",
+                            ImageUrl = "/images/Iblees.jpeg",
+                            IsFeatured = false,
+                            Price = 1400m,
+                            StockQuantity = 21,
+                            Title = "Iblees"
+                        },
+                        new
+                        {
+                            Id = 59,
+                            Author = "Nemrah Ahmed",
+                            AuthorId = 6,
+                            CategoryId = 2,
+                            Description = "A gripping novella filled with suspense, loyalty, and unexpected twists.",
+                            ImageUrl = "/images/Pahari Ka Qaidi.jpeg",
+                            IsFeatured = false,
+                            Price = 1380m,
+                            StockQuantity = 18,
+                            Title = "Pahari Ka Qaidi"
+                        },
+                        new
+                        {
+                            Id = 60,
+                            Author = "Nemrah Ahmed",
+                            AuthorId = 6,
+                            CategoryId = 2,
+                            Description = "A heartwarming story about aspirations, family bonds, and perseverance.",
+                            ImageUrl = "/images/Mere Khwabon ka Shajar.jpeg",
+                            IsFeatured = false,
+                            Price = 1420m,
+                            StockQuantity = 17,
+                            Title = "Mere Khwabon Ka Shajar"
+                        },
+                        new
+                        {
+                            Id = 61,
+                            Author = "Sumaira Hameed",
+                            AuthorId = 7,
+                            CategoryId = 2,
+                            Description = "A poetic and deeply emotional tale of friendship, love, and destiny.",
+                            ImageUrl = "/images/Yaaram.jpeg",
                             IsFeatured = true,
                             Price = 1750m,
+                            StockQuantity = 26,
+                            Title = "Yaaram"
+                        },
+                        new
+                        {
+                            Id = 62,
+                            Author = "Sumaira Hameed",
+                            AuthorId = 7,
+                            CategoryId = 2,
+                            Description = "A soulful narrative celebrating pure love, devotion, and spiritual peace.",
+                            ImageUrl = "/images/Tawaf-e-Ishq.jpeg",
+                            IsFeatured = false,
+                            Price = 1650m,
+                            StockQuantity = 20,
+                            Title = "Tawaf-e-Ishq"
+                        },
+                        new
+                        {
+                            Id = 63,
+                            Author = "Sumaira Hameed",
+                            AuthorId = 7,
+                            CategoryId = 2,
+                            Description = "A gentle, heartwarming story about chasing dreams and holding onto hope.",
+                            ImageUrl = "/images/Mere Khawab Mere Jugnu.jpeg",
+                            IsFeatured = false,
+                            Price = 1550m,
+                            StockQuantity = 19,
+                            Title = "Mere Khawab Mere Jugnu"
+                        },
+                        new
+                        {
+                            Id = 64,
+                            Author = "Sumaira Hameed",
+                            AuthorId = 7,
+                            CategoryId = 2,
+                            Description = "An inspiring story of strength, dignity, and enduring relationships.",
+                            ImageUrl = "/images/Maseel.jpeg",
+                            IsFeatured = false,
+                            Price = 1500m,
                             StockQuantity = 18,
-                            Title = "Jannat Kay Pattay"
+                            Title = "Maseel"
+                        },
+                        new
+                        {
+                            Id = 65,
+                            Author = "Sumaira Hameed",
+                            AuthorId = 7,
+                            CategoryId = 2,
+                            Description = "A tender romance exploring trust, understanding, and emotional depth.",
+                            ImageUrl = "/images/Mohabbat Man Mehram.jpeg",
+                            IsFeatured = false,
+                            Price = 1580m,
+                            StockQuantity = 21,
+                            Title = "Mohabbat Man Mehram"
+                        },
+                        new
+                        {
+                            Id = 66,
+                            Author = "Sumaira Hameed",
+                            AuthorId = 7,
+                            CategoryId = 2,
+                            Description = "A touching story woven around unspoken feelings and a memorable letter.",
+                            ImageUrl = "/images/Aik Khat.jpeg",
+                            IsFeatured = false,
+                            Price = 1350m,
+                            StockQuantity = 16,
+                            Title = "Aik Khat"
+                        },
+                        new
+                        {
+                            Id = 67,
+                            Author = "Sumaira Hameed",
+                            AuthorId = 7,
+                            CategoryId = 2,
+                            Description = "A profound novel examining illusions, truth, and human resilience.",
+                            ImageUrl = "/images/Bharam Baqa Batil.jpeg",
+                            IsFeatured = false,
+                            Price = 1620m,
+                            StockQuantity = 17,
+                            Title = "Bharam Baqa Batil"
+                        },
+                        new
+                        {
+                            Id = 68,
+                            Author = "Sumaira Hameed",
+                            AuthorId = 7,
+                            CategoryId = 2,
+                            Description = "A captivating train journey bringing strangers and destinies together.",
+                            ImageUrl = "/images/Bogi No.12.jpeg",
+                            IsFeatured = false,
+                            Price = 1450m,
+                            StockQuantity = 15,
+                            Title = "Bogi No. 12"
+                        },
+                        new
+                        {
+                            Id = 71,
+                            Author = "Noor Rajpoot",
+                            AuthorId = 8,
+                            CategoryId = 2,
+                            Description = "An inspiring journey of a determined woman carving her own destiny against all odds.",
+                            ImageUrl = "/images/Bakht.jpeg",
+                            IsFeatured = true,
+                            Price = 1700m,
+                            StockQuantity = 24,
+                            Title = "Bakht"
+                        },
+                        new
+                        {
+                            Id = 72,
+                            Author = "Noor Rajpoot",
+                            AuthorId = 8,
+                            CategoryId = 2,
+                            Description = "A heartwarming story of faith, hope, and finding light through life's trials.",
+                            ImageUrl = "/images/Rah-e-Noor.jpeg",
+                            IsFeatured = false,
+                            Price = 1650m,
+                            StockQuantity = 22,
+                            Title = "Rah-e-Noor"
+                        },
+                        new
+                        {
+                            Id = 73,
+                            Author = "Noor Rajpoot",
+                            AuthorId = 8,
+                            CategoryId = 2,
+                            Description = "A gripping tale of tangled relationships, truth, and emotional strength.",
+                            ImageUrl = "/images/Ankaboot.jpeg",
+                            IsFeatured = false,
+                            Price = 1600m,
+                            StockQuantity = 20,
+                            Title = "Ankaboot"
+                        },
+                        new
+                        {
+                            Id = 74,
+                            Author = "Noor Rajpoot",
+                            AuthorId = 8,
+                            CategoryId = 2,
+                            Description = "A moving story celebrating self-respect, resilience, and inner courage.",
+                            ImageUrl = "/images/Main Anmol.jpeg",
+                            IsFeatured = false,
+                            Price = 1550m,
+                            StockQuantity = 19,
+                            Title = "Main Anmol"
+                        },
+                        new
+                        {
+                            Id = 75,
+                            Author = "Noor Rajpoot",
+                            AuthorId = 8,
+                            CategoryId = 2,
+                            Description = "A soulful novel highlighting unwavering belief and quiet perseverance.",
+                            ImageUrl = "/images/Ummul Yaqeen.jpeg",
+                            IsFeatured = false,
+                            Price = 1580m,
+                            StockQuantity = 18,
+                            Title = "Ummul Yaqeen"
+                        },
+                        new
+                        {
+                            Id = 76,
+                            Author = "Noor Rajpoot",
+                            AuthorId = 8,
+                            CategoryId = 2,
+                            Description = "A compelling narrative of loyalty, protection, and heartfelt devotion.",
+                            ImageUrl = "/images/Wali.jpeg",
+                            IsFeatured = false,
+                            Price = 1620m,
+                            StockQuantity = 21,
+                            Title = "Wali"
+                        },
+                        new
+                        {
+                            Id = 81,
+                            Author = "Mehr-un-Nisa Shahmeer",
+                            AuthorId = 9,
+                            CategoryId = 2,
+                            Description = "An intense, unforgettable Urdu novel of passion, betrayal, and redemption.",
+                            ImageUrl = "/images/Bismil.jpeg",
+                            IsFeatured = true,
+                            Price = 1800m,
+                            StockQuantity = 25,
+                            Title = "Bismil"
+                        },
+                        new
+                        {
+                            Id = 82,
+                            Author = "Mehr-un-Nisa Shahmeer",
+                            AuthorId = 9,
+                            CategoryId = 2,
+                            Description = "A gripping story filled with sharp wit, complex characters, and deep emotion.",
+                            ImageUrl = "/images/Sulphite.jpeg",
+                            IsFeatured = false,
+                            Price = 1750m,
+                            StockQuantity = 23,
+                            Title = "Sulphite"
+                        },
+                        new
+                        {
+                            Id = 83,
+                            Author = "Mehr-un-Nisa Shahmeer",
+                            AuthorId = 9,
+                            CategoryId = 2,
+                            Description = "A romantic and emotional tale exploring devotion and second chances.",
+                            ImageUrl = "/images/Khayal -e-Yaar.jpeg",
+                            IsFeatured = false,
+                            Price = 1650m,
+                            StockQuantity = 20,
+                            Title = "Khayal-e-Yaar"
+                        },
+                        new
+                        {
+                            Id = 84,
+                            Author = "Mehr-un-Nisa Shahmeer",
+                            AuthorId = 9,
+                            CategoryId = 2,
+                            Description = "A powerful narrative weaving together fate, ambition, and family secrets.",
+                            ImageUrl = "/images/Baab e Dehar.jpeg",
+                            IsFeatured = false,
+                            Price = 1720m,
+                            StockQuantity = 19,
+                            Title = "Baab-e-Dehar"
+                        },
+                        new
+                        {
+                            Id = 85,
+                            Author = "Mehr-un-Nisa Shahmeer",
+                            AuthorId = 9,
+                            CategoryId = 2,
+                            Description = "A deeply moving story of strength, grace, and enduring love.",
+                            ImageUrl = "/images/Bano.jpeg",
+                            IsFeatured = false,
+                            Price = 1600m,
+                            StockQuantity = 18,
+                            Title = "Bano"
+                        },
+                        new
+                        {
+                            Id = 86,
+                            Author = "Mehr-un-Nisa Shahmeer",
+                            AuthorId = 9,
+                            CategoryId = 2,
+                            Description = "A thrilling contemporary drama full of mystery and unforgettable twists.",
+                            ImageUrl = "/images/DNA.jpeg",
+                            IsFeatured = false,
+                            Price = 1680m,
+                            StockQuantity = 17,
+                            Title = "DNA"
+                        },
+                        new
+                        {
+                            Id = 87,
+                            Author = "Mehr-un-Nisa Shahmeer",
+                            AuthorId = 9,
+                            CategoryId = 2,
+                            Description = "A delicate yet powerful story of resilience, hope, and new beginnings.",
+                            ImageUrl = "/images/Tulip.jpeg",
+                            IsFeatured = false,
+                            Price = 1550m,
+                            StockQuantity = 16,
+                            Title = "Tulip"
                         });
                 });
 
@@ -417,13 +1519,13 @@ namespace MoonlitChapter.Migrations
                         new
                         {
                             Id = 1,
-                            Description = "Classic and modern English stories.",
+                            Description = "Classic and modern English literature.",
                             Name = "English Novels"
                         },
                         new
                         {
                             Id = 2,
-                            Description = "Celebrated Urdu literature and fiction.",
+                            Description = "Celebrated Urdu novels and fiction.",
                             Name = "Urdu Novels"
                         });
                 });
@@ -631,11 +1733,17 @@ namespace MoonlitChapter.Migrations
 
             modelBuilder.Entity("MoonlitChapter.Models.Book", b =>
                 {
+                    b.HasOne("MoonlitChapter.Models.Author", "AuthorProfile")
+                        .WithMany("Books")
+                        .HasForeignKey("AuthorId");
+
                     b.HasOne("MoonlitChapter.Models.Category", "Category")
                         .WithMany("Books")
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("AuthorProfile");
 
                     b.Navigation("Category");
                 });
@@ -734,6 +1842,11 @@ namespace MoonlitChapter.Migrations
                     b.Navigation("Orders");
 
                     b.Navigation("Reviews");
+                });
+
+            modelBuilder.Entity("MoonlitChapter.Models.Author", b =>
+                {
+                    b.Navigation("Books");
                 });
 
             modelBuilder.Entity("MoonlitChapter.Models.Book", b =>

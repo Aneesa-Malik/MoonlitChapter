@@ -1,25 +1,50 @@
 using Microsoft.AspNetCore.Mvc;
-using MoonlitChapter.Models;
-using System.Diagnostics;
+using Microsoft.EntityFrameworkCore;
+using MoonlitChapter.Data;
 
 namespace MoonlitChapter.Controllers
 {
     public class HomeController : Controller
     {
-        public IActionResult Index()
+        private readonly ApplicationDbContext _context;
+
+        public HomeController(ApplicationDbContext context)
+        {
+            _context = context;
+        }
+
+        public async Task<IActionResult> Index()
+        {
+            var featuredBooks = await _context.Books
+                .Include(b => b.Category)
+                .Where(b => b.IsFeatured)
+                .Take(8)
+                .ToListAsync();
+
+            return View(featuredBooks);
+        }
+
+        public async Task<IActionResult> About()
+        {
+            ViewBag.TotalBooks = await _context.Books.CountAsync();
+            ViewBag.TotalAuthors = await _context.Authors.CountAsync();
+            return View();
+        }
+
+        [HttpGet]
+        public IActionResult Contact()
         {
             return View();
         }
 
-        public IActionResult Privacy()
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Contact(string fullName, string email, string subject, string message)
         {
-            return View();
+            TempData["Success"] = $"Thank you, {fullName}! Your message has been received. We will reply shortly.";
+            return RedirectToAction("Contact");
         }
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
-        }
+        public IActionResult Privacy() => View();
     }
 }

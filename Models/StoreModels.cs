@@ -41,6 +41,18 @@ namespace MoonlitChapter.Models
         public ICollection<Book> Books { get; set; } = new List<Book>();
     }
 
+    public class Author
+    {
+        public int Id { get; set; }
+        [Required, StringLength(120)]
+        public string Name { get; set; } = string.Empty;
+        [StringLength(50)]
+        public string Language { get; set; } = "English";
+        [StringLength(300)]
+        public string? Bio { get; set; }
+        public ICollection<Book> Books { get; set; } = new List<Book>();
+    }
+
     public class Book
     {
         public int Id { get; set; }
@@ -48,6 +60,8 @@ namespace MoonlitChapter.Models
         public string Title { get; set; } = string.Empty;
         [Required, StringLength(120)]
         public string Author { get; set; } = string.Empty;
+        public int? AuthorId { get; set; }
+        public Author? AuthorProfile { get; set; }
         [Required]
         public string Description { get; set; } = string.Empty;
         [Required, Range(1, 100000)]

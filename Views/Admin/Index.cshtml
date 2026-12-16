@@ -1,0 +1,53 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+    var lowStock = ViewBag.LowStockBooks as List<MoonlitChapter.Models.Book> ?? new List<MoonlitChapter.Models.Book>();
+}
+
+<section class="books-page-section">
+    <div class="page-header-box">
+        <p class="eyebrow">STORE MANAGEMENT</p>
+        <h1>Admin Dashboard</h1>
+        <div style="margin-top:16px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+            <a href="/Admin" class="gold-button">Overview & Reports</a>
+            <a href="/Admin/Books" class="btn-outline" style="max-width:220px;">Manage Books & Writers</a>
+            <a href="/Admin/Orders" class="btn-outline" style="max-width:200px;">Manage Orders</a>
+        </div>
+    </div>
+
+    <div class="featured-grid" style="margin-bottom:40px;">
+        <div class="book-card" style="text-align:center;">
+            <p class="eyebrow">TOTAL REVENUE</p>
+            <h2>Rs. @(((decimal)ViewBag.TotalRevenue).ToString("N0"))</h2>
+        </div>
+        <div class="book-card" style="text-align:center;">
+            <p class="eyebrow">TOTAL ORDERS</p>
+            <h2>@ViewBag.TotalOrders</h2>
+        </div>
+        <div class="book-card" style="text-align:center;">
+            <p class="eyebrow">PENDING ORDERS</p>
+            <h2>@ViewBag.PendingOrders</h2>
+        </div>
+        <div class="book-card" style="text-align:center;">
+            <p class="eyebrow">CATALOG BOOKS</p>
+            <h2>@ViewBag.TotalBooks</h2>
+        </div>
+    </div>
+
+    <div class="reviews-panel">
+        <h2>Low Stock Alerts (5 or fewer copies left)</h2>
+        @if (!lowStock.Any())
+        {
+            <p class="section-description">All books are well-stocked!</p>
+        }
+        else
+        {
+            @foreach (var item in lowStock)
+            {
+                <div class="review-item" style="display:flex; justify-content:space-between;">
+                    <span><strong>@item.Title</strong> by @item.Author</span>
+                    <span class="stock-tag out-stock">Only @item.StockQuantity left</span>
+                </div>
+            }
+        }
+    </div>
+</section>

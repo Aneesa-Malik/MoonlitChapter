@@ -82,6 +82,18 @@ namespace MoonlitChapter.Controllers
             return View("Index", books);
         }
 
+        // GET: /Books/Authors
+        public async Task<IActionResult> Authors()
+        {
+            var authors = await _context.Authors
+                .Include(a => a.Books)
+                .OrderBy(a => a.Language)
+                .ThenBy(a => a.Name)
+                .ToListAsync();
+
+            return View(authors);
+        }
+
         // GET: /Books/Details/5
         public async Task<IActionResult> Details(int id)
         {

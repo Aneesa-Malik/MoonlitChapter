@@ -1,0 +1,149 @@
+﻿@model IEnumerable<MoonlitChapter.Models.Book>
+@{
+    ViewData["Title"] = "Manage Books & Writers";
+    var categories = ViewBag.Categories as List<MoonlitChapter.Models.Category> ?? new List<MoonlitChapter.Models.Category>();
+    var authors = ViewBag.Authors as List<MoonlitChapter.Models.Author> ?? new List<MoonlitChapter.Models.Author>();
+}
+
+<section class="books-page-section">
+    <div class="page-header-box">
+        <p class="eyebrow">CATALOG & INVENTORY</p>
+        <h1>Manage Books, Writers & Categories</h1>
+        <div style="margin-top:16px; display:flex; gap:12px; justify-content:center;">
+            <a href="/Admin" class="btn-outline" style="max-width:180px;">← Dashboard</a>
+            <a href="/Admin/Orders" class="btn-outline" style="max-width:180px;">Manage Orders →</a>
+        </div>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert-success-box">@TempData["Success"]</div>
+    }
+
+    <div class="details-card">
+        <!-- Left Column: Add New Book -->
+        <div>
+            <h3>Add New Book</h3>
+            <form method="post" action="/Admin/AddBook" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <div class="form-group">
+                    <label>Book Title</label>
+                    <input type="text" name="Title" placeholder="e.g., Namal" required />
+                </div>
+                <div class="form-group">
+                    <label>Select Writer (Author)</label>
+                    <select name="AuthorId" required>
+                        <option value="">-- Choose Writer --</option>
+                        @foreach (var writer in authors)
+                        {
+                            <option value="@writer.Id">@writer.Name (@writer.Language)</option>
+                        }
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select name="CategoryId" required>
+                        @foreach (var cat in categories)
+                        {
+                            <option value="@cat.Id">@cat.Name</option>
+                        }
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Price (Rs.)</label>
+                    <input type="number" name="Price" min="1" step="1" placeholder="1800" required />
+                </div>
+                <div class="form-group">
+                    <label>Stock Quantity</label>
+                    <input type="number" name="StockQuantity" min="0" placeholder="20" required />
+                </div>
+                <div class="form-group">
+                    <label>Book Cover Image</label>
+                    <input type="file" name="coverImage" accept="image/*" />
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="Description" rows="3" placeholder="Short summary of the book..." required></textarea>
+                </div>
+                <div class="form-check-row">
+                    <input type="checkbox" name="IsFeatured" value="true" id="isFeatured" checked />
+                    <label for="isFeatured">Show in Featured Books</label>
+                </div>
+                <button type="submit" class="gold-button" style="border:none; cursor:pointer; width:100%;">+ Save Book to Catalog</button>
+            </form>
+        </div>
+
+        <!-- Right Column: Add New Writer & Add Category -->
+        <div>
+            <h3>Add New Writer</h3>
+            <form method="post" action="/Admin/AddAuthor" style="margin-bottom:30px;">
+                @Html.AntiForgeryToken()
+                <div class="form-group">
+                    <label>Writer Name</label>
+                    <input type="text" name="name" placeholder="e.g., Colleen Hoover or Hashim Nadeem" required />
+                </div>
+                <div class="form-group">
+                    <label>Language</label>
+                    <select name="language">
+                        <option value="English">English</option>
+                        <option value="Urdu">Urdu</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Short Bio (Optional)</label>
+                    <input type="text" name="bio" placeholder="Bestselling fiction novelist" />
+                </div>
+                <button type="submit" class="gold-button" style="border:none; cursor:pointer; width:100%;">+ Add Writer</button>
+            </form>
+
+            <h3>Add New Category</h3>
+            <form method="post" action="/Admin/AddCategory">
+                @Html.AntiForgeryToken()
+                <div class="form-group">
+                    <label>Category Name</label>
+                    <input type="text" name="name" placeholder="e.g., Poetry & Classics" required />
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <input type="text" name="description" placeholder="Optional short description" />
+                </div>
+                <button type="submit" class="btn-outline" style="width:100%;">+ Add Category</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- All Books Inventory List -->
+    <div class="reviews-panel">
+        <h2>Current Catalog (@Model.Count() Books)</h2>
+        @foreach (var book in Model)
+        {
+            <div class="review-item" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                <div style="display:flex; align-items:center; gap:14px;">
+                    <img src="@book.ImageUrl" alt="@book.Title" style="width:48px; height:64px; object-fit:cover; border-radius:6px;" />
+                    <div>
+                        <strong>@book.Title</strong> <span class="category-badge" style="position:static;">@book.Category?.Name</span>
+                        <p class="book-author">by @book.Author</p>
+                    </div>
+                </div>
+
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <form method="post" action="/Admin/UpdateStock" style="display:flex; align-items:center; gap:6px;">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@book.Id" />
+                        <label style="font-size:12px;">Rs.</label>
+                        <input type="number" name="price" value="@book.Price" style="width:85px; padding:6px; border-radius:8px; border:1px solid var(--border-light);" />
+                        <label style="font-size:12px;">Stock:</label>
+                        <input type="number" name="stockQuantity" value="@book.StockQuantity" style="width:65px; padding:6px; border-radius:8px; border:1px solid var(--border-light);" />
+                        <button type="submit" class="btn-outline" style="padding:6px 12px;">Update</button>
+                    </form>
+
+                    <form method="post" action="/Admin/DeleteBook" onsubmit="return confirm('Delete this book?');">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@book.Id" />
+                        <button type="submit" class="btn-outline" style="padding:6px 12px; color:#c5221f; border-color:#c5221f;">Delete</button>
+                    </form>
+                </div>
+            </div>
+        }
+    </div>
+</section>

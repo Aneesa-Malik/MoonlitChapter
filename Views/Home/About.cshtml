@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "About Us";
+}
+
+<section class="books-page-section">
+    <div class="page-header-box">
+        <p class="eyebrow">OUR STORY</p>
+        <h1>About Moonlit Chapter</h1>
+        <p class="section-description">A quiet sanctuary for readers of English and Urdu literature.</p>
+    </div>
+
+    <div class="details-card">
+        <div class="details-image" style="background-image: url('/images/library2.jpeg');"></div>
+        <div class="details-info">
+            <p class="eyebrow">CURATED WITH PASSION</p>
+            <h2>Bringing Timeless Stories to Your Doorstep</h2>
+            <p class="details-description">
+                Moonlit Chapter was founded for readers who love the warmth of real pages—whether it is classic English romance, modern psychological fiction, or deeply moving Urdu novels.
+            </p>
+            <p class="details-description">
+                Every title in our catalog is carefully selected, packed with care, and delivered across Pakistan with convenient Cash on Delivery.
+            </p>
+
+            <div style="display:flex; gap:24px; margin:24px 0;">
+                <div>
+                    <h3 style="color:var(--gold-primary); font-size:28px;">@ViewBag.TotalBooks+</h3>
+                    <p class="book-author">Curated Titles</p>
+                </div>
+                <div>
+                    <h3 style="color:var(--gold-primary); font-size:28px;">@ViewBag.TotalAuthors+</h3>
+                    <p class="book-author">Featured Writers</p>
+                </div>
+                <div>
+                    <h3 style="color:var(--gold-primary); font-size:28px;">100%</h3>
+                    <p class="book-author">Cash on Delivery</p>
+                </div>
+            </div>
+
+            <a href="/Books" class="gold-button">Explore Our Books →</a>
+        </div>
+    </div>
+</section>

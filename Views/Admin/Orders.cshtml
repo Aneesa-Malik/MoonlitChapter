@@ -1,0 +1,72 @@
+﻿@model IEnumerable<MoonlitChapter.Models.Order>
+@{
+    ViewData["Title"] = "Manage Orders";
+}
+
+<section class="books-page-section">
+    <div class="page-header-box">
+        <p class="eyebrow">CUSTOMER ORDERS</p>
+        <h1>Order Management</h1>
+        <div style="margin-top:16px; display:flex; gap:12px; justify-content:center;">
+            <a href="/Admin" class="btn-outline" style="max-width:180px;">← Dashboard</a>
+            <a href="/Admin/Books" class="btn-outline" style="max-width:180px;">Manage Books →</a>
+        </div>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert-success-box">@TempData["Success"]</div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="empty-state-box">
+            <h3>No customer orders yet.</h3>
+        </div>
+    }
+    else
+    {
+        @foreach (var order in Model)
+        {
+            <div class="reviews-panel" style="margin-bottom:24px;">
+                <div class="review-header" style="flex-wrap:wrap; gap:10px;">
+                    <div>
+                        <strong>Order #@order.OrderNumber</strong> — Customer: @(order.User?.FullName ?? order.User?.Email)
+                        <p class="book-author">
+                            Address: @order.ShippingAddress?.StreetAddress, @order.ShippingAddress?.City (@order.ShippingAddress?.PhoneNumber) |
+                            Total: <strong>Rs. @order.TotalAmount.ToString("N0")</strong>
+                        </p>
+                    </div>
+
+                    <form method="post" action="/Admin/UpdateOrderStatus" style="display:flex; gap:8px; align-items:center;">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@order.Id" />
+
+                        <select name="status" style="padding:7px 12px; border-radius:8px; border:1px solid var(--border-light);">
+                            @foreach (var st in new[] { "Pending", "Confirmed", "Processing", "Shipped", "Delivered", "Cancelled" })
+                            {
+                                <option value="@st" selected="@(order.Status == st)">@st</option>
+                            }
+                        </select>
+
+                        <select name="paymentStatus" style="padding:7px 12px; border-radius:8px; border:1px solid var(--border-light);">
+                            @foreach (var pst in new[] { "Pending", "Paid", "Refunded" })
+                            {
+                                <option value="@pst" selected="@(order.Payment?.PaymentStatus == pst)">Payment: @pst</option>
+                            }
+                        </select>
+
+                        <button type="submit" class="btn-solid" style="padding:8px 16px;">Save</button>
+                    </form>
+                </div>
+
+                @foreach (var item in order.OrderItems)
+                {
+                    <p style="font-size:13.5px; color:var(--text-muted); margin-top:6px;">
+                        • @item.Book?.Title × @item.Quantity (Rs. @((item.UnitPrice * item.Quantity).ToString("N0")))
+                    </p>
+                }
+            </div>
+        }
+    }
+</section>

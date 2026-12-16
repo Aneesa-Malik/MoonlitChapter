@@ -1,0 +1,21 @@
+services:
+  moonlitchapter-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings__DefaultConnection=Server=sqlserver;Database=MoonlitChapterDb;User Id=sa;Password=Moonlit@2026Strong;TrustServerCertificate=True;
+    depends_on:
+      - sqlserver
+
+  sqlserver:
+    image: https://microsoft.com
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=Moonlit@2026Strong
+    ports:
+      - "1433:1433"

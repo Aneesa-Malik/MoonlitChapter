@@ -1,0 +1,56 @@
+﻿@model IEnumerable<MoonlitChapter.Models.Author>
+@{
+    ViewData["Title"] = "Our Writers";
+    var englishWriters = Model.Where(a => a.Language == "English").ToList();
+    var urduWriters = Model.Where(a => a.Language == "Urdu").ToList();
+}
+
+<section class="books-page-section">
+    <div class="page-header-box">
+        <p class="eyebrow">LITERARY VOICES</p>
+        <h1>Featured Writers</h1>
+        <p class="section-description">Explore our 9 celebrated English and Urdu authors and browse all of their books.</p>
+    </div>
+
+    <!-- English Writers Section -->
+    <div style="margin-bottom: 50px;">
+        <h2 style="font-size: 32px; margin-bottom: 22px; color: var(--text-dark);">English Novelists</h2>
+        <div class="featured-grid">
+            @foreach (var writer in englishWriters)
+            {
+                <div class="book-card">
+                    <span class="category-badge" style="position:static; display:inline-block; margin-bottom:10px;">English Literature</span>
+                    <h3>@writer.Name</h3>
+                    <p class="book-author">@(writer.Bio ?? "Celebrated English novelist.")</p>
+                    <p style="font-size:13px; margin:12px 0; color:var(--text-dark);">
+                        <strong>Books in Store:</strong> @writer.Books.Count
+                    </p>
+                    <a href="/Books?search=@Uri.EscapeDataString(writer.Name)" class="btn-outline" style="display:block;">
+                        View @writer.Name's Books →
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Urdu Writers Section -->
+    <div>
+        <h2 style="font-size: 32px; margin-bottom: 22px; color: var(--text-dark);">Urdu Novelists</h2>
+        <div class="featured-grid">
+            @foreach (var writer in urduWriters)
+            {
+                <div class="book-card">
+                    <span class="category-badge" style="position:static; display:inline-block; margin-bottom:10px;">Urdu Adab</span>
+                    <h3>@writer.Name</h3>
+                    <p class="book-author">@(writer.Bio ?? "Celebrated Urdu novelist.")</p>
+                    <p style="font-size:13px; margin:12px 0; color:var(--text-dark);">
+                        <strong>Books in Store:</strong> @writer.Books.Count
+                    </p>
+                    <a href="/Books?search=@Uri.EscapeDataString(writer.Name)" class="btn-outline" style="display:block;">
+                        View @writer.Name's Books →
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</section>
