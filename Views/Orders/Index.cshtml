@@ -1,0 +1,75 @@
+﻿@model IEnumerable<MoonlitChapter.Models.Order>
+@{
+    ViewData["Title"] = "My Orders";
+}
+
+<section class="books-page-section">
+    <div class="page-header-box">
+        <p class="eyebrow">ORDER HISTORY</p>
+        <h1>My Orders</h1>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert-success-box">@TempData["Success"]</div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="empty-state-box">
+            <h3>You haven't placed any orders yet.</h3>
+            <a href="/Books" class="gold-button">Start Shopping →</a>
+        </div>
+    }
+    else
+    {
+        @foreach (var order in Model)
+        {
+            <div class="reviews-panel" style="margin-bottom:24px;">
+                <div class="review-header">
+                    <div>
+                        <strong>Order #@order.OrderNumber</strong>
+                        <p class="book-author">Placed on @order.OrderDate.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt") | Payment: @order.Payment?.PaymentMethod (@order.Payment?.PaymentStatus)</p>
+                    </div>
+                    <span class="category-badge" style="position:static; font-size:13px;">@order.Status</span>
+                </div>
+
+                @foreach (var item in order.OrderItems)
+                {
+                    <div style="padding:10px 0; border-bottom:1px solid var(--border-light); display:flex; justify-content:space-between; align-items:center;">
+                        <span>@item.Book?.Title × @item.Quantity</span>
+                        <span>Rs. @((item.UnitPrice * item.Quantity).ToString("N0"))</span>
+                    </div>
+
+                    @if (order.Status == "Delivered")
+                    {
+                        <form method="post" action="/Orders/AddReview" style="display:flex; gap:8px; margin-top:10px;">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="bookId" value="@item.BookId" />
+                            <select name="rating" style="padding:6px; border-radius:8px; border:1px solid var(--border-light);">
+                                <option value="5">5 ★</option>
+                                <option value="4">4 ★</option>
+                                <option value="3">3 ★</option>
+                                <option value="2">2 ★</option>
+                                <option value="1">1 ★</option>
+                            </select>
+                            <input type="text" name="comment" placeholder="Write a review for @item.Book?.Title..." required style="flex:1; padding:6px 12px; border-radius:8px; border:1px solid var(--border-light);" />
+                            <button type="submit" class="btn-outline" style="flex:none;">Submit Review</button>
+                        </form>
+                    }
+                }
+
+                <div style="margin-top:16px; display:flex; justify-content:space-between; align-items:center;">
+                    <strong>Total Amount: Rs. @order.TotalAmount.ToString("N0")</strong>
+                    @if (order.Status == "Pending" || order.Status == "Confirmed")
+                    {
+                        <form method="post" action="/Orders/Cancel/@order.Id">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn-outline" style="color:#c5221f; border-color:#c5221f;">Cancel Order</button>
+                        </form>
+                    }
+                </div>
+            </div>
+        }
+    }
+</section>
