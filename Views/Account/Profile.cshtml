@@ -1,0 +1,61 @@
+﻿@model MoonlitChapter.Models.ProfileViewModel
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<section class="books-page-section">
+    <div class="page-header-box">
+        <p class="eyebrow">ACCOUNT SETTINGS</p>
+        <h1>Welcome, @Model.FullName</h1>
+        <p class="section-description">@Model.Email</p>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert-success-box">@TempData["Success"]</div>
+    }
+
+    <div class="details-card">
+        <div>
+            <h3>Saved Delivery Addresses</h3>
+            @if (!Model.Addresses.Any())
+            {
+                <p class="section-description">No delivery addresses saved yet. Add one on the right for fast checkout.</p>
+            }
+            else
+            {
+                @foreach (var addr in Model.Addresses)
+                {
+                    <div class="review-item">
+                        <strong>@addr.StreetAddress, @addr.City (@addr.PostalCode)</strong>
+                        <p class="book-author">Phone: @addr.PhoneNumber</p>
+                    </div>
+                }
+            }
+        </div>
+
+        <div>
+            <h3>Add New Delivery Address</h3>
+            <form method="post" action="/Account/AddAddress">
+                @Html.AntiForgeryToken()
+                <div class="form-group">
+                    <label>Street Address</label>
+                    <input type="text" name="streetAddress" placeholder="House #, Street, Area" required />
+                </div>
+                <div class="form-group">
+                    <label>City</label>
+                    <input type="text" name="city" placeholder="e.g., Lahore" required />
+                </div>
+                <div class="form-group">
+                    <label>Postal Code</label>
+                    <input type="text" name="postalCode" placeholder="e.g., 54000" required />
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="text" name="phoneNumber" placeholder="03XX-XXXXXXX" required />
+                </div>
+                <button type="submit" class="gold-button" style="border:none; cursor:pointer;">Save Address</button>
+            </form>
+        </div>
+    </div>
+</section>

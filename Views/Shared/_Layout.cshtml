@@ -31,13 +31,28 @@
             <a href="/Home/About">About Us</a>
             <a href="/Home/Contact">Contact</a>
         </nav>
-
         <div class="header-actions">
-            <a href="/Account/Login">Login</a>
-            <a href="/Account/Register">Register</a>
+            @if (User.Identity != null && User.Identity.IsAuthenticated)
+            {
+                @if (User.IsInRole("Admin"))
+                {
+                    <a href="/Admin" style="color: var(--gold-primary); font-weight: 700;">Admin Panel</a>
+                }
+                <a href="/Orders">My Orders</a>
+                <a href="/Account/Profile">Profile</a>
+                <form method="post" action="/Account/Logout" style="display:inline;">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="logout-link-btn">Logout</button>
+                </form>
+            }
+            else
+            {
+                <a href="/Account/Login">Login</a>
+                <a href="/Account/Register">Register</a>
+            }
             <a href="/Cart">🛒 Cart</a>
         </div>
-    </header>
+  </header>
 
     <!-- Har Page ka Main Content Yahan Aayega -->
     <main role="main">

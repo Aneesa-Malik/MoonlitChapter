@@ -1,0 +1,76 @@
+﻿@model IEnumerable<MoonlitChapter.Models.Book>
+@{
+    ViewData["Title"] = ViewBag.PageHeading ?? "All Books";
+    var categories = ViewBag.Categories as List<MoonlitChapter.Models.Category> ?? new List<MoonlitChapter.Models.Category>();
+}
+
+<section class="books-page-section">
+    <div class="page-header-box">
+        <p class="eyebrow">CURATED COLLECTION</p>
+        <h1>@ViewData["Title"]</h1>
+        <p class="section-description">Browse our collection, filter by category, or search by title and author.</p>
+    </div>
+
+    <!-- Search, Filter and Sort Toolbar -->
+    <form method="get" action="/Books" class="filter-toolbar">
+        <input type="text" name="search" value="@ViewBag.CurrentSearch" placeholder="Search title or author..." />
+
+        <select name="categoryId">
+            <option value="">All Categories</option>
+            @foreach (var cat in categories)
+            {
+                <option value="@cat.Id" selected="@(ViewBag.CurrentCategory == cat.Id)">@cat.Name</option>
+            }
+        </select>
+
+        <select name="sortOrder">
+            <option value="">Sort by Title (A-Z)</option>
+            <option value="price_asc" selected="@(ViewBag.CurrentSort == "price_asc")">Price: Low to High</option>
+            <option value="price_desc" selected="@(ViewBag.CurrentSort == "price_desc")">Price: High to Low</option>
+        </select>
+
+        <button type="submit" class="gold-button">Apply Filter</button>
+    </form>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-state-box">
+            <h3>No books found matching your search.</h3>
+            <a href="/Books" class="gold-button">Reset Filters</a>
+        </div>
+    }
+    else
+    {
+        <div class="featured-grid">
+            @foreach (var book in Model)
+            {
+                <div class="book-card">
+                    <div class="book-cover-img" style="background-image: url('@book.ImageUrl');">
+                        <span class="category-badge">@book.Category?.Name</span>
+                    </div>
+
+                    <h3>@book.Title</h3>
+                    <p class="book-author">by @book.Author</p>
+
+                    <div class="book-meta-row">
+                        <span class="price-tag">Rs. @book.Price.ToString("N0")</span>
+                        <span class="stock-tag @(book.StockQuantity > 0 ? "in-stock" : "out-stock")">
+                            @(book.StockQuantity > 0 ? $"In Stock ({book.StockQuantity})" : "Out of Stock")
+                        </span>
+                    </div>
+
+                    <div class="book-card-actions">
+                        <a href="/Books/Details/@book.Id" class="btn-outline">Details</a>
+                        @if (book.StockQuantity > 0)
+                        {
+                            <form method="post" action="/Cart/Add" style="flex:1;">
+                                <input type="hidden" name="bookId" value="@book.Id" />
+                                <button type="submit" class="btn-solid">Add to Cart</button>
+                            </form>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</section>
