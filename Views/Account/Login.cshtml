@@ -9,6 +9,13 @@
         <h1>Sign In</h1>
         <p class="section-description">Access your Moonlit Chapter account, orders, and wishlist.</p>
 
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div style="background: rgba(212, 175, 55, 0.15); border: 1px solid #d4af37; color: #f5e6c8; padding: 12px; border-radius: 8px; margin-bottom: 16px; font-size: 0.9rem;">
+                @TempData["SuccessMessage"]
+            </div>
+        }
+
         <form method="post" asp-action="Login">
             @Html.AntiForgeryToken()
             <div asp-validation-summary="All" class="validation-box"></div>
@@ -23,9 +30,12 @@
                 <input asp-for="Password" type="password" placeholder="Enter your password" required />
             </div>
 
-            <div class="form-check-row">
-                <input asp-for="RememberMe" type="checkbox" id="rememberMe" />
-                <label for="rememberMe">Remember me</label>
+            <div class="form-check-row" style="justify-content: space-between;">
+                <div>
+                    <input asp-for="RememberMe" type="checkbox" id="rememberMe" />
+                    <label for="rememberMe">Remember me</label>
+                </div>
+                <a href="/Account/ForgotPassword" style="font-size: 0.9rem; color: #d4af37; text-decoration: none;">Forgot Password?</a>
             </div>
 
             <button type="submit" class="gold-button" style="width:100%; border:none; cursor:pointer;">Sign In →</button>
