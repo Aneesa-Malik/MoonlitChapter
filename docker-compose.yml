@@ -8,12 +8,12 @@ services:
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - ASPNETCORE_URLS=http://+:8080
-      - ConnectionStrings__DefaultConnection=Server=sqlserver;Database=MoonlitChapterDb;User Id=sa;Password=Moonlit@2026Strong;TrustServerCertificate=True;
+      - ConnectionStrings__DefaultConnection=Server=sqlserver;Database=MoonlitChapterDb;User Id=sa;Password=Moonlit@2026Strong;TrustServerCertificate=True;MultipleActiveResultSets=true;
     depends_on:
       - sqlserver
 
   sqlserver:
-    image: https://microsoft.com
+    image: mcr.microsoft.com/mssql/server:2022-latest 
     environment:
       - ACCEPT_EULA=Y
       - MSSQL_SA_PASSWORD=Moonlit@2026Strong
